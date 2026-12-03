@@ -183,6 +183,51 @@ const TechCard = ({ name, percent, icon }: { name: string, percent: string, icon
 );
 
 
+type ResearchEntry = {
+  severity: "critical" | "high" | "medium" | "low";
+  project: string;
+  issue: string;
+  date: string;
+  status: string;
+  reference?: { label: string; href: string };
+};
+
+const SEVERITY_STYLE: Record<ResearchEntry["severity"], string> = {
+  critical: "text-red-300 border-red-500/40 bg-red-950/40",
+  high: "text-orange-300 border-orange-500/40 bg-orange-950/30",
+  medium: "text-amber-200 border-amber-500/30 bg-amber-950/20",
+  low: "text-[#9a9a9a] border-white/15 bg-white/5",
+};
+
+const ResearchRow = ({ entry }: { entry: ResearchEntry }) => (
+  <div className="grid grid-cols-1 md:grid-cols-[96px_1fr_160px] gap-3 md:gap-6 items-start border-b border-white/5 py-5">
+    <span className={`font-mono text-[10px] uppercase tracking-widest border rounded-sm px-2 py-1 justify-self-start ${SEVERITY_STYLE[entry.severity]}`}>
+      {entry.severity}
+    </span>
+    <div>
+      <p className="font-mono text-white text-sm">{entry.project}</p>
+      <p className="text-sm text-[#888] leading-relaxed mt-1">{entry.issue}</p>
+    </div>
+    <div className="md:text-right font-mono text-xs space-y-1">
+      <p className="text-[#bbb]">{entry.status}</p>
+      <p className="text-[#555]">{entry.date}</p>
+      {entry.reference ? (
+        <a
+          href={entry.reference.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block text-[#7fd4a8] hover:text-white transition-colors break-all"
+        >
+          {entry.reference.label}
+        </a>
+      ) : (
+        <p className="text-[#444]">private disclosure</p>
+      )}
+    </div>
+  </div>
+);
+
+
 import { virtualFS } from '../lib/virtualFS';
 import DebugPanel from '../components/DebugPanel';
 type DirNode = { type: 'dir'; children: Record<string, DirNode | FileNode>; };
@@ -758,6 +803,93 @@ export default function Home() {
     { name: "Terraform", percent: "", icon: "/stack/terraform.png" },
   ];
 
+  const researchData: ResearchEntry[] = [
+    {
+      severity: "critical",
+      project: "i-educar",
+      issue: "Unauthenticated SSRF and unauthorized overwrite of any student's photo.",
+      date: "Nov 2026",
+      status: "In triage",
+      reference: { label: "GHSA-856q-h6hv-rfm8", href: "https://github.com/portabilis/i-educar/security/advisories/GHSA-856q-h6hv-rfm8" },
+    },
+    {
+      severity: "high",
+      project: "HomeAssistant Tapo Control",
+      issue: "Unsanitized device identifier allows OS command injection and file write outside the target directory.",
+      date: "Nov 2026",
+      status: "Advisory published",
+      reference: { label: "GHSA-6wf8-ffp6-qqgj", href: "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control/security/advisories/GHSA-6wf8-ffp6-qqgj" },
+    },
+    {
+      severity: "high",
+      project: "TFLint",
+      issue: "Path traversal in the plugin name allows arbitrary file write outside the plugin directory.",
+      date: "Nov 2026",
+      status: "In triage",
+      reference: { label: "GHSA-x3pw-xf4g-rxj3", href: "https://github.com/terraform-linters/tflint/security/advisories/GHSA-x3pw-xf4g-rxj3" },
+    },
+    {
+      severity: "high",
+      project: "Klar (Klar Labs)",
+      issue: "Course invite codes exposed in the public catalogue let any account join another organization and read its material.",
+      date: "Dec 2026",
+      status: "Reported, awaiting fix",
+    },
+    {
+      severity: "medium",
+      project: "i-educar",
+      issue: "Missing authorization on the Educacenso route lets any authenticated user read and edit enrolment data.",
+      date: "Nov 2026",
+      status: "In triage",
+      reference: { label: "GHSA-xj6f-cv8r-99x8", href: "https://github.com/portabilis/i-educar/security/advisories/GHSA-xj6f-cv8r-99x8" },
+    },
+    {
+      severity: "medium",
+      project: "HACS",
+      issue: "Path traversal in the integration domain field allows deleting the Home Assistant configuration directory.",
+      date: "Nov 2026",
+      status: "In triage",
+      reference: { label: "GHSA-fh9j-757j-53cc", href: "https://github.com/hacs/integration/security/advisories/GHSA-fh9j-757j-53cc" },
+    },
+    {
+      severity: "medium",
+      project: "App Portaria (App Group)",
+      issue: "Unscoped export of correspondence and notices exposed residents' data across tenant condominiums.",
+      date: "Dec 2026",
+      status: "Fixed by vendor · CVE requested",
+    },
+    {
+      severity: "medium",
+      project: "Porter",
+      issue: "Public sign-up fails and prints the database error to the visitor, blocking account creation.",
+      date: "Dec 2026",
+      status: "Reported, awaiting reply",
+    },
+    {
+      severity: "medium",
+      project: "Porter",
+      issue: "Public ticket form accepts cross-origin submissions without a token or rate limit.",
+      date: "Dec 2026",
+      status: "Reported, awaiting reply",
+    },
+    {
+      severity: "low",
+      project: "Linkwarden",
+      issue: "Revoked or signed-out tokens are still accepted by the payment endpoint.",
+      date: "Nov 2026",
+      status: "In triage",
+      reference: { label: "GHSA-wc25-pgxh-j3rf", href: "https://github.com/linkwarden/linkwarden/security/advisories/GHSA-wc25-pgxh-j3rf" },
+    },
+    {
+      severity: "low",
+      project: "headscale",
+      issue: "An auth key cannot receive any tag, which blocks nodes from running with a restricted scope.",
+      date: "Nov 2026",
+      status: "In triage",
+      reference: { label: "GHSA-f7mg-6x7x-59cf", href: "https://github.com/juanfont/headscale/security/advisories/GHSA-f7mg-6x7x-59cf" },
+    },
+  ];
+
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -1123,6 +1255,26 @@ export default function Home() {
                         </div>
                     </section>
 
+                    <section id="research" className="mb-48 scroll-mt-24">
+                        <p className="text-sm text-[#555] mb-8 font-mono">&lt;!-- Security research --&gt;</p>
+                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+                            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white font-sans tracking-tight">
+                                Security <span className="text-[#555]">Research</span>
+                            </h2>
+                            <p className="text-sm text-[#777] font-mono leading-relaxed max-w-md">
+                                Flaws I found and reported under coordinated disclosure. Only what the maintainer published, fixed or is actively triaging appears here - no exploit detail goes public before the fix.
+                            </p>
+                        </div>
+                        <div className="border-t border-white/10">
+                            {researchData.map((entry, index) => (
+                                <ResearchRow key={`${entry.project}-${index}`} entry={entry} />
+                            ))}
+                        </div>
+                        <p className="text-xs text-[#555] font-mono mt-6">
+                            Status reflects the public advisory record. Entries without a reference are under private disclosure with the vendor.
+                        </p>
+                    </section>
+
                     <section id="certifications" className="mb-48 scroll-mt-24">
                         <p className="text-sm text-[#555] mb-8 font-mono">&lt;!-- Current certification focus --&gt;</p>
                         <div className="border-y border-white/10 bg-black/10 px-5 sm:px-8 py-9 flex flex-col md:flex-row md:items-center gap-7 md:gap-10">
@@ -1278,6 +1430,7 @@ export default function Home() {
             <IndexLink id="hero" label="PontoPe" activeSection={activeSection} onClick={setActiveSection} />
             <IndexLink id="work" label="Featured Work" activeSection={activeSection} onClick={setActiveSection} />
             <IndexLink id="about" label="Professional Profile" activeSection={activeSection} onClick={setActiveSection} />
+            <IndexLink id="research" label="Security Research" activeSection={activeSection} onClick={setActiveSection} />
             <IndexLink id="certifications" label="Certifications" activeSection={activeSection} onClick={setActiveSection} />
             <IndexLink id="stack" label="Tech Stack" activeSection={activeSection} onClick={setActiveSection} />
             <IndexLink id="game" label="Mini Game" activeSection={activeSection} onClick={setActiveSection} />
