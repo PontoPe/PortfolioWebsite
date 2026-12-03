@@ -1168,7 +1168,7 @@ export default function Home() {
                         <p className="text-sm text-[#555] mb-5 font-mono">&lt;!-- Hero section --&gt;</p>
                         <h1 className="portfolio-hero-title portfolio-hero-title--long font-bold text-white font-sans leading-[0.95] md:leading-[0.9] tracking-tighter">
                             <ScrambleText text="Infrastructure &amp;" /><br/>
-                            <ScrambleText text="Security Automation" /><br/>
+                            <ScrambleText text="Security" /><br/>
                             <span className="text-[#5c5c5c]"><ScrambleText text="Engineer" /></span>
                         </h1>
                     </section>
