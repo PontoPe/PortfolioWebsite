@@ -833,7 +833,7 @@ export default function Home() {
       project: "HomeAssistant Tapo Control",
       issue: "Unsanitized device identifier reaches the shell and allows OS command injection on the host.",
       date: "Nov 2026",
-      status: "Advisory published",
+      status: "Published",
       cve: "CVE-2026-74103",
       reference: { label: "GHSA-6wf8-ffp6-qqgj", href: "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control/security/advisories/GHSA-6wf8-ffp6-qqgj" },
     },
@@ -842,7 +842,7 @@ export default function Home() {
       project: "HomeAssistant Tapo Control",
       issue: "The same identifier builds a file path without normalization, allowing writes outside the storage directory.",
       date: "Nov 2026",
-      status: "Advisory published",
+      status: "Published",
       cve: "CVE-2026-74104",
       reference: { label: "GHSA-6wf8-ffp6-qqgj", href: "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control/security/advisories/GHSA-6wf8-ffp6-qqgj" },
     },
@@ -1055,9 +1055,9 @@ export default function Home() {
       style={matrixMode ? { backgroundColor: '#0a0a0a' } : undefined}
     >
 
-      <aside className="w-85 hidden lg:flex flex-col justify-between p-10 h-full border-r border-white/5 bg-[#181818] z-20 overflow-y-auto custom-scrollbar">
-        <div className="flex flex-col gap-10">
-            <div className="flex items-center gap-5">
+      <aside className="w-85 hidden lg:flex flex-col justify-between p-8 h-full border-r border-white/5 bg-[#181818] z-20">
+        <div className="sidebar-inner flex flex-col gap-7">
+            <div className="flex items-start gap-5">
                 <div className="w-16 h-16 overflow-hidden shrink-0 flex items-center justify-center relative rounded-full">
                      <Image
                         src="/Pedro.jpg"
@@ -1066,17 +1066,20 @@ export default function Home() {
                         className="object-cover"
                     />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                     <h2 className="text-white font-bold font-mono text-lg">PontoPe</h2>
-                    <p className="text-xs uppercase tracking-widest text-[#666] mt-1 font-bold"><ScrambleText text="Infrastructure &amp; Security Automation Engineer" /></p>
+                    <p className="text-[10px] uppercase tracking-wider text-[#666] mt-1 font-bold leading-relaxed">
+                        <span className="block"><ScrambleText text="Infrastructure &" /></span>
+                        <span className="block"><ScrambleText text="Security Engineer" /></span>
+                    </p>
                 </div>
             </div>
 
-            <p className="text-base leading-relaxed text-[#999] font-mono">
+            <p className="sidebar-bio text-[15px] leading-relaxed text-[#999] font-mono">
                 I&apos;m Pedro Martins, an infrastructure engineer who builds, hardens, and runs production systems - from AWS pipelines to a self-hosted server publishing a national journal with zero open ports.
             </p>
 
-            <div className="flex flex-col gap-5 text-sm font-medium text-[#777]">
+            <div className="sidebar-contact flex flex-col gap-5 text-sm font-medium text-[#777]">
                 <div className="flex items-center gap-4 hover:text-white transition-colors cursor-default">
                     <Clock className="w-5 h-5 shrink-0" />
                     <span>2+ years of experience</span>
@@ -1120,7 +1123,7 @@ export default function Home() {
             </div>
         </div>
 
-        <div className="flex flex-col gap-3 mt-10">
+        <div className="flex flex-col gap-3 mt-8 shrink-0">
              <button onClick={() => window.open("https://calendly.com/pegradowski/30min", "_blank")} className="w-full py-4 bg-white text-black font-mono font-bold text-sm uppercase tracking-widest rounded-sm hover:bg-gray-200 transition-colors">
                 Schedule a call
              </button>

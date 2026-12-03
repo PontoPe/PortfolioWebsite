@@ -274,3 +274,10 @@ body {
 .research-group > summary::after { content: "+"; margin-left: auto; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 16px; line-height: 1; color: #777; }
 .research-group[open] > summary::after { content: "−"; }
 .research-group > summary:hover .research-count { color: #fff; }
+
+/* Sidebar de perfil: comprime em telas baixas para nao rolar */
+@media (max-height: 800px) {
+  .sidebar-inner { gap: 1rem !important; }
+  .sidebar-bio { font-size: 13.5px !important; line-height: 1.5 !important; }
+  .sidebar-contact { gap: 0.65rem !important; font-size: 12.5px !important; }
+}
