@@ -267,3 +267,10 @@ body {
 .matrix-theme > main svg {
   filter: sepia(1) hue-rotate(90deg) saturate(4);
 }
+
+/* Security research: grupos colapsáveis por severidade */
+.research-group > summary { list-style: none; cursor: pointer; }
+.research-group > summary::-webkit-details-marker { display: none; }
+.research-group > summary::after { content: "+"; margin-left: auto; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 16px; line-height: 1; color: #777; }
+.research-group[open] > summary::after { content: "−"; }
+.research-group > summary:hover .research-count { color: #fff; }

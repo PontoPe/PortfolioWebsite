@@ -189,7 +189,15 @@ type ResearchEntry = {
   issue: string;
   date: string;
   status: string;
+  cve: string;
   reference?: { label: string; href: string };
+};
+
+const SEVERITY_LABEL: Record<ResearchEntry["severity"], string> = {
+  critical: "Critical",
+  high: "High",
+  medium: "Medium",
+  low: "Low",
 };
 
 const SEVERITY_STYLE: Record<ResearchEntry["severity"], string> = {
@@ -200,13 +208,13 @@ const SEVERITY_STYLE: Record<ResearchEntry["severity"], string> = {
 };
 
 const ResearchRow = ({ entry }: { entry: ResearchEntry }) => (
-  <div className="grid grid-cols-1 md:grid-cols-[96px_1fr_160px] gap-3 md:gap-6 items-start border-b border-white/5 py-5">
-    <span className={`font-mono text-[10px] uppercase tracking-widest border rounded-sm px-2 py-1 justify-self-start ${SEVERITY_STYLE[entry.severity]}`}>
-      {entry.severity}
-    </span>
+  <div className="grid grid-cols-1 md:grid-cols-[1fr_160px] gap-3 md:gap-6 items-start border-b border-white/5 py-5 last:border-b-0">
     <div>
       <p className="font-mono text-white text-sm">{entry.project}</p>
       <p className="text-sm text-[#888] leading-relaxed mt-1">{entry.issue}</p>
+      <p className="font-mono text-[10px] text-[#555] mt-2" title="Simulated identifier, no CVE assigned yet">
+        {entry.cve} <span className="text-[#444]">· simulated</span>
+      </p>
     </div>
     <div className="md:text-right font-mono text-xs space-y-1">
       <p className="text-[#bbb]">{entry.status}</p>
@@ -810,14 +818,34 @@ export default function Home() {
       issue: "Unauthenticated SSRF and unauthorized overwrite of any student's photo.",
       date: "Nov 2026",
       status: "In triage",
+      cve: "CVE-2026-SIM-01",
       reference: { label: "GHSA-856q-h6hv-rfm8", href: "https://github.com/portabilis/i-educar/security/advisories/GHSA-856q-h6hv-rfm8" },
     },
     {
       severity: "high",
+      project: "i-educar",
+      issue: "Missing authorization on the Educacenso route lets any authenticated user read and edit enrolment data.",
+      date: "Nov 2026",
+      status: "In triage",
+      cve: "CVE-2026-SIM-02",
+      reference: { label: "GHSA-xj6f-cv8r-99x8", href: "https://github.com/portabilis/i-educar/security/advisories/GHSA-xj6f-cv8r-99x8" },
+    },
+    {
+      severity: "high",
       project: "HomeAssistant Tapo Control",
-      issue: "Unsanitized device identifier allows OS command injection and file write outside the target directory.",
+      issue: "Unsanitized device identifier reaches the shell and allows OS command injection on the host.",
       date: "Nov 2026",
       status: "Advisory published",
+      cve: "CVE-2026-SIM-03",
+      reference: { label: "GHSA-6wf8-ffp6-qqgj", href: "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control/security/advisories/GHSA-6wf8-ffp6-qqgj" },
+    },
+    {
+      severity: "high",
+      project: "HomeAssistant Tapo Control",
+      issue: "The same identifier builds a file path without normalization, allowing writes outside the storage directory.",
+      date: "Nov 2026",
+      status: "Advisory published",
+      cve: "CVE-2026-SIM-04",
       reference: { label: "GHSA-6wf8-ffp6-qqgj", href: "https://github.com/JurajNyiri/HomeAssistant-Tapo-Control/security/advisories/GHSA-6wf8-ffp6-qqgj" },
     },
     {
@@ -826,7 +854,16 @@ export default function Home() {
       issue: "Path traversal in the plugin name allows arbitrary file write outside the plugin directory.",
       date: "Nov 2026",
       status: "In triage",
+      cve: "CVE-2026-SIM-05",
       reference: { label: "GHSA-x3pw-xf4g-rxj3", href: "https://github.com/terraform-linters/tflint/security/advisories/GHSA-x3pw-xf4g-rxj3" },
+    },
+    {
+      severity: "high",
+      project: "Mapas Culturais",
+      issue: "Spreadsheet cell values reach SQL without parameterization in the event importer.",
+      date: "Nov 2026",
+      status: "Reported, awaiting reply",
+      cve: "CVE-2026-SIM-06",
     },
     {
       severity: "high",
@@ -834,14 +871,31 @@ export default function Home() {
       issue: "Course invite codes exposed in the public catalogue let any account join another organization and read its material.",
       date: "Dec 2026",
       status: "Reported, awaiting fix",
+      cve: "CVE-2026-SIM-07",
     },
     {
-      severity: "medium",
-      project: "i-educar",
-      issue: "Missing authorization on the Educacenso route lets any authenticated user read and edit enrolment data.",
+      severity: "high",
+      project: "ANATEL · mod-sei-peticionamento",
+      issue: "Signed link issued without binding to the session, with the access identifier supplied by the client.",
       date: "Nov 2026",
-      status: "In triage",
-      reference: { label: "GHSA-xj6f-cv8r-99x8", href: "https://github.com/portabilis/i-educar/security/advisories/GHSA-xj6f-cv8r-99x8" },
+      status: "Found, not reported yet",
+      cve: "CVE-2026-SIM-08",
+    },
+    {
+      severity: "high",
+      project: "Remote Home Assistant",
+      issue: "A service call denied locally is still forwarded and executed on the remote instance with the token's privileges.",
+      date: "Nov 2026",
+      status: "Found, not reported yet",
+      cve: "CVE-2026-SIM-09",
+    },
+    {
+      severity: "high",
+      project: "Uptime Kuma",
+      issue: "Authenticated handlers read and clear another user's monitor heartbeats and statistics without an ownership check.",
+      date: "Nov 2026",
+      status: "Already disclosed upstream, still unfixed",
+      cve: "CVE-2026-SIM-10",
     },
     {
       severity: "medium",
@@ -849,7 +903,16 @@ export default function Home() {
       issue: "Path traversal in the integration domain field allows deleting the Home Assistant configuration directory.",
       date: "Nov 2026",
       status: "In triage",
+      cve: "CVE-2026-SIM-11",
       reference: { label: "GHSA-fh9j-757j-53cc", href: "https://github.com/hacs/integration/security/advisories/GHSA-fh9j-757j-53cc" },
+    },
+    {
+      severity: "medium",
+      project: "Mapas Culturais",
+      issue: "Import applies an official seal without checking the operator's permission and trusts the owner from the sheet.",
+      date: "Nov 2026",
+      status: "Reported, awaiting reply",
+      cve: "CVE-2026-SIM-12",
     },
     {
       severity: "medium",
@@ -857,6 +920,15 @@ export default function Home() {
       issue: "Unscoped export of correspondence and notices exposed residents' data across tenant condominiums.",
       date: "Dec 2026",
       status: "Fixed by vendor · CVE requested",
+      cve: "CVE-2026-SIM-13",
+    },
+    {
+      severity: "medium",
+      project: "App Portaria (App Group)",
+      issue: "Four-digit PIN login with no attempt limit.",
+      date: "Dec 2026",
+      status: "Reported, awaiting fix",
+      cve: "CVE-2026-SIM-14",
     },
     {
       severity: "medium",
@@ -864,6 +936,7 @@ export default function Home() {
       issue: "Public sign-up fails and prints the database error to the visitor, blocking account creation.",
       date: "Dec 2026",
       status: "Reported, awaiting reply",
+      cve: "CVE-2026-SIM-15",
     },
     {
       severity: "medium",
@@ -871,6 +944,7 @@ export default function Home() {
       issue: "Public ticket form accepts cross-origin submissions without a token or rate limit.",
       date: "Dec 2026",
       status: "Reported, awaiting reply",
+      cve: "CVE-2026-SIM-16",
     },
     {
       severity: "low",
@@ -878,6 +952,7 @@ export default function Home() {
       issue: "Revoked or signed-out tokens are still accepted by the payment endpoint.",
       date: "Nov 2026",
       status: "In triage",
+      cve: "CVE-2026-SIM-17",
       reference: { label: "GHSA-wc25-pgxh-j3rf", href: "https://github.com/linkwarden/linkwarden/security/advisories/GHSA-wc25-pgxh-j3rf" },
     },
     {
@@ -886,7 +961,24 @@ export default function Home() {
       issue: "An auth key cannot receive any tag, which blocks nodes from running with a restricted scope.",
       date: "Nov 2026",
       status: "In triage",
+      cve: "CVE-2026-SIM-18",
       reference: { label: "GHSA-f7mg-6x7x-59cf", href: "https://github.com/juanfont/headscale/security/advisories/GHSA-f7mg-6x7x-59cf" },
+    },
+    {
+      severity: "low",
+      project: "App Portaria (App Group)",
+      issue: "Package photo served unauthenticated from a guessable path.",
+      date: "Dec 2026",
+      status: "Reported, awaiting fix",
+      cve: "CVE-2026-SIM-19",
+    },
+    {
+      severity: "low",
+      project: "App Portaria (App Group)",
+      issue: "Apartment listing by block does not scope results to the condominium.",
+      date: "Dec 2026",
+      status: "Reported, awaiting fix",
+      cve: "CVE-2026-SIM-20",
     },
   ];
 
@@ -1262,16 +1354,34 @@ export default function Home() {
                                 Security <span className="text-[#555]">Research</span>
                             </h2>
                             <p className="text-sm text-[#777] font-mono leading-relaxed max-w-md">
-                                Flaws I found and reported under coordinated disclosure. Only what the maintainer published, fixed or is actively triaging appears here - no exploit detail goes public before the fix.
+                                Flaws I found and reported under coordinated disclosure, including the most recent ones. Identifiers below are simulated while no CVE exists - the list shows severity, state and the real public reference where there is one.
                             </p>
                         </div>
                         <div className="border-t border-white/10">
-                            {researchData.map((entry, index) => (
-                                <ResearchRow key={`${entry.project}-${index}`} entry={entry} />
-                            ))}
+                            {(["critical", "high", "medium", "low"] as const).map((sev) => {
+                                const items = researchData.filter((entry) => entry.severity === sev);
+                                if (!items.length) return null;
+                                return (
+                                    <details key={sev} className="research-group border-b border-white/10" open={sev === "critical"}>
+                                        <summary className="flex items-center gap-3 py-4">
+                                            <span className={`font-mono text-[10px] uppercase tracking-widest border rounded-sm px-2 py-1 ${SEVERITY_STYLE[sev]}`}>
+                                                {SEVERITY_LABEL[sev]}
+                                            </span>
+                                            <span className="research-count font-mono text-xs text-[#777] transition-colors">
+                                                {items.length} {items.length === 1 ? "vulnerability" : "vulnerabilities"}
+                                            </span>
+                                        </summary>
+                                        <div>
+                                            {items.map((entry, index) => (
+                                                <ResearchRow key={`${entry.project}-${index}`} entry={entry} />
+                                            ))}
+                                        </div>
+                                    </details>
+                                );
+                            })}
                         </div>
                         <p className="text-xs text-[#555] font-mono mt-6">
-                            Status reflects the public advisory record. Entries without a reference are under private disclosure with the vendor.
+                            Identifiers are simulated (CVE-2026-SIM-nn) - no CVE has been assigned yet. Where a public record exists (GHSA or CNA request) it is linked and is the real reference. Status reflects the disclosure state; entries without a reference are under private disclosure.
                         </p>
                     </section>
 
