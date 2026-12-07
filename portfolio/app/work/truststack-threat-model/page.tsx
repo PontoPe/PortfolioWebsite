@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import matter from "gray-matter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -30,22 +31,15 @@ function readDoc() {
   };
 }
 
-const canonical = "https://pedromartins.tech/work/truststack-threat-model/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = readDoc();
 
-  return {
+  return buildPageMetadata({
     title: `${meta.title} | Pedro Martins`,
     description: meta.description,
-    alternates: { canonical },
-    openGraph: {
-      title: meta.title,
-      description: meta.description,
-      type: "article",
-      url: canonical,
-    },
-  };
+    path: "/work/truststack-threat-model/",
+    type: "article",
+  });
 }
 
 export default function TrustStackThreatModelPage() {

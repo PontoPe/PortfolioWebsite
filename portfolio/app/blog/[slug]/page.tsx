@@ -11,6 +11,8 @@ import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import LineNumberGutter from "@/components/LineNumberGutter";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -20,6 +22,24 @@ export async function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
+  const { meta } = await getPostContent(`${decodedSlug}.md`);
+  const title = meta.title || decodedSlug.replace(/-/g, " ");
+
+  return buildPageMetadata({
+    title: `${title} | Pedro Martins`,
+    description: meta.description || `${title} - a write-up by Pedro Gradowski Martins.`,
+    path: `/blog/${encodeURIComponent(decodedSlug)}/`,
+    type: "article",
+  });
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
