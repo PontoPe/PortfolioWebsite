@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import ProjectCaseStudyExperience from "@/components/ProjectCaseStudyExperience";
 import {
   projectCaseStudyProfiles,
@@ -665,25 +666,16 @@ export async function generateMetadata({
 
   const title = `${project.title} | ${project.category} | Pedro Martins`;
   const description = profile.outcome;
-  const canonical = `https://pedromartins.tech/work/${slug}/`;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      url: canonical,
-      images: [
-        {
-          url: `https://pedromartins.tech${project.image}`,
-          alt: project.imageAlt || `${project.title} project visual`,
-        },
-      ],
-    },
-  };
+    path: `/work/${slug}/`,
+    images: [
+      {
+        url: project.image,
+        alt: project.imageAlt || `${project.title} project visual`,
+      },
+    ],
+  });
 }

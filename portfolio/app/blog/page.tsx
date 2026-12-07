@@ -1,6 +1,15 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPublishedPosts } from "@/lib/github";
 import LineNumberGutter from "@/components/LineNumberGutter";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Blog | Pedro Martins",
+  description:
+    "Build logs and write-ups by Pedro Gradowski Martins on infrastructure, cloud security and DevSecOps projects.",
+  path: "/blog/",
+});
 
 export default async function BlogPage() {
   const sortedPosts = await getPublishedPosts();
